@@ -1,0 +1,31 @@
+﻿<Window x:Class="ExamApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PrimeNumberApp" Height="500" Width="760">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0 0 0 10">
+            <TextBlock Text="Количество простых чисел:" VerticalAlignment="Center" Margin="0 0 10 0" />
+            <TextBox Width="80" Text="{Binding Count, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Content="Сгенерировать" Width="130" Margin="10 0 0 0" Command="{Binding GenerateCommand}" />
+        </StackPanel>
+
+        <GroupBox Grid.Row="1" Header="Последняя полученная последовательность" Margin="0 0 0 10">
+            <TextBlock Text="{Binding CurrentSequence}" TextWrapping="Wrap" FontSize="16" Margin="10" />
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="История запросов из БД">
+            <DataGrid ItemsSource="{Binding History}"
+                      AutoGenerateColumns="True"
+                      IsReadOnly="True" />
+        </GroupBox>
+    </Grid>
+</Window>
+
+
